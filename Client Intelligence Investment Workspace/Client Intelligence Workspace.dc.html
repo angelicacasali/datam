@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><style>body{margin:0;background:#eae7e2;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#1c1a18}a{color:#8a4b2a;text-decoration:none}a:hover{color:#1c1a18}*{box-sizing:border-box}::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#d3cfc8;border-radius:9px}</style></helmet>
+
+<section style="padding:38px 42px 46px;border-bottom:1px solid #dcd8d1">
+
+<div style="display:flex;align-items:baseline;gap:11px;margin:0 0 20px">
+<span style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;padding:4px 7px;background:#1c1a18;color:#f7f5f2;border-radius:4px">2</span>
+<span style="font:500 15px/1.2 Newsreader,Georgia,serif">Chat rail, ownership groups, and prior-portfolio strategies</span>
+</div>
+
+<div style="display:flex;gap:20px;align-items:stretch;margin:0 0 30px">
+<div style="width:560px;flex:none;background:#fdfcfa;border:1px solid #e2ded7;border-radius:8px;padding:22px 24px">
+<div style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;color:#948e86;text-transform:uppercase;margin-bottom:16px">Can we build it &mdash; engineering &amp; product read</div>
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<div>
+<div style="font:500 13.5px/1.2 Newsreader,Georgia,serif;margin-bottom:7px">1 &middot; Strategies you used, by risk profile</div>
+<div style="font:400 12px/1.55 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">No similarity algorithm, no comparison to this client, nothing generated. Your own strategy notes, grouped by the risk classification already stored on each proposal, and all three classes shown at once so nothing has to be selected. It is a <span style="font:400 11px/1 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a">WHERE advisor_id = me</span> read back in three groups.</div>
+<div style="margin-top:8px;font:400 12px/1.55 'Helvetica Neue',Helvetica,sans-serif;color:#544e47"><b style="font-weight:600">Nothing is counted.</b> Each strategy is a short note the advisor already wrote against a saved block or proposal, listed under the class it belongs to. We read those notes back and offer the holdings they point at. No usage statistics, because that data does not exist today.</div>
+<div style="margin-top:8px;font:400 12px/1.55 'Helvetica Neue',Helvetica,sans-serif;color:#544e47"><b style="font-weight:600">Nothing is recommended.</b> It reports what the advisor did before and links to the proposals. The advisor draws the conclusion, which also keeps it out of the way of suitability review.</div>
+</div>
+
+<div style="height:1px;background:#edeae5"></div>
+
+<div>
+<div style="font:500 13.5px/1.2 Newsreader,Georgia,serif;margin-bottom:7px">2 &middot; Ownership groups &mdash; derived, nothing new to enter</div>
+<div style="font:400 12px/1.55 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">Tax treatment already sits on the account record, so the groups are a rollup, not a new object, and a holding lands in its group by default. One condition makes a group incomplete: the weights inside it summing under its target. A group with no holdings in it cannot be filled by scaling, so the button says what it can do rather than promising a round number it would miss.</div>
+</div>
+
+<div style="height:1px;background:#edeae5"></div>
+
+<div>
+<div style="font:500 13.5px/1.2 Newsreader,Georgia,serif;margin-bottom:7px">3 &middot; The chat rail costs us the right column</div>
+<div style="font:400 12px/1.55 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">At 22% the chat takes the space the proposal panel had, so the draft moves to a tray under the catalog. That is the honest trade: the draft loses vertical room and gains horizontal room, which suits a weights-and-accounts table better than a stacked list anyway. The intelligence rail stays left because lens toggling has to be a click away from the catalog it re-ranks.</div>
+<div style="margin-top:8px;font:400 12px/1.55 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">Chat writing into the draft (&ldquo;put NOBL in the taxable account&rdquo;) needs an action layer over proposal state. If you do not have one, phase it: read-only chat first, then actions.</div>
+</div>
+</div>
+</div>
+
+<div style="width:274px;flex:none;background:#fdfcfa;border:1px solid #e2ded7;border-radius:8px;padding:22px 24px">
+<div style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;color:#948e86;text-transform:uppercase;margin-bottom:16px">Order I would ship it</div>
+<div style="display:flex;flex-direction:column;gap:13px">
+<sc-for list="{{ phases }}" as="ph" hint-placeholder-count="3">
+<div style="display:flex;gap:11px">
+<span style="font:500 10px/1.5 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a;flex:none;width:30px">{{ ph.n }}</span>
+<div>
+<div style="font:500 12.5px/1.35 'Helvetica Neue',Helvetica,sans-serif">{{ ph.title }}</div>
+<div style="margin-top:4px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ ph.detail }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid #edeae5;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#948e86">Open question for you: should the risk classes be the three on screen, or the firm&rsquo;s own five-band scale? Everything else here follows from that choice.</div>
+</div>
+</div>
+
+<div style="width:1568px;height:968px;background:#f4f2ee;border:1px solid #d7d2ca;border-radius:10px;box-shadow:0 3px 14px rgba(28,26,24,.1);overflow:hidden;display:flex;flex-direction:column">
+
+<div style="flex:none;height:62px;background:#fdfcfa;border-bottom:1px solid #e2ded7;display:flex;align-items:center;padding:0 20px;gap:16px">
+<div style="width:32px;height:32px;border-radius:4px;background:#8a4b2a;color:#fdfcfa;display:flex;align-items:center;justify-content:center;font:500 12px/1 Newsreader,Georgia,serif">MW</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<div style="font:500 16px/1 Newsreader,Georgia,serif">Marion Whitfield</div>
+<div style="font:400 10.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">HH 004182 &middot; 3 accounts &middot; $4.24M</div>
+</div>
+<div style="display:flex;gap:2px;margin-left:14px">
+<sc-for list="{{ screens }}" as="sc" hint-placeholder-count="3">
+<button onClick="{{ sc.go }}" style="flex:none;white-space:nowrap;font:{{ sc.weight }} 12px/1 'Helvetica Neue',Helvetica,sans-serif;padding:8px 11px;background:{{ sc.bg }};border:1px solid {{ sc.border }};border-radius:5px;color:{{ sc.color }};cursor:pointer">{{ sc.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ showLock }}" hint-placeholder-val="{{ true }}">
+<span style="flex:none;white-space:nowrap;font:400 10.5px/1.3 'Helvetica Neue',Helvetica,sans-serif;color:#9c3f2f">{{ lockLine }}</span>
+</sc-if>
+<div style="flex:1"></div>
+<button style="font:500 12px/1 'Helvetica Neue',Helvetica,sans-serif;padding:9px 14px;background:#8a4b2a;border:1px solid #8a4b2a;border-radius:5px;color:#fdfcfa;cursor:pointer" style-hover="background:#6f3b21">Apply to proposal</button>
+</div>
+
+<sc-if value="{{ onBuild }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:306px minmax(0,1fr) 348px">
+
+<div style="border-right:1px solid #e2ded7;background:#fdfcfa;display:flex;flex-direction:column;min-height:0">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:0 0 20px">
+
+<div style="padding:15px 16px 12px;border-bottom:1px solid #edeae5">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<div style="font:500 14px/1 Newsreader,Georgia,serif">Everything we know</div>
+<span style="font:400 10.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a">{{ lensLabel }}</span>
+</div>
+</div>
+
+<div style="padding:13px 16px 8px;display:flex;align-items:center;gap:9px">
+<span style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#544e47">Pitch</span>
+<span style="flex:1;height:1px;background:#edeae5"></span>
+</div>
+<sc-for list="{{ pitch }}" as="s" hint-placeholder-count="3">
+<div onClick="{{ s.toggle }}" style="margin:0 11px 6px;padding:10px 11px;border:1px solid {{ s.border }};background:{{ s.bg }};border-radius:6px;cursor:pointer">
+<div style="display:flex;align-items:baseline;gap:9px">
+<span style="width:6px;height:6px;border-radius:50%;background:{{ s.dot }};flex:none;margin-top:4px"></span>
+<div style="flex:1;font:500 12px/1.35 'Helvetica Neue',Helvetica,sans-serif">{{ s.title }}</div>
+<span style="flex:none;font:400 9.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#a09a92">{{ s.date }}</span>
+</div>
+<div style="margin:5px 0 0 15px;font:400 11px/1.45 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ s.detail }}</div>
+<div style="margin:6px 0 0 15px;font:400 9.5px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#a09a92">{{ s.source }}</div>
+</div>
+</sc-for>
+
+<div style="padding:13px 16px 8px;display:flex;align-items:center;gap:9px">
+<span style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#544e47">Soft signals</span>
+<span style="flex:1;height:1px;background:#edeae5"></span>
+</div>
+<sc-for list="{{ soft }}" as="s" hint-placeholder-count="4">
+<div onClick="{{ s.toggle }}" style="margin:0 11px 6px;padding:10px 11px;border:1px solid {{ s.border }};background:{{ s.bg }};border-radius:6px;cursor:pointer">
+<div style="display:flex;align-items:baseline;gap:9px">
+<span style="width:6px;height:6px;border-radius:50%;background:{{ s.dot }};flex:none;margin-top:4px"></span>
+<div style="flex:1;font:500 12px/1.35 'Helvetica Neue',Helvetica,sans-serif">{{ s.title }}</div>
+</div>
+<div style="margin:5px 0 0 15px;font:400 11px/1.45 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ s.detail }}</div>
+<div style="margin:6px 0 0 15px;font:400 9.5px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#a09a92">{{ s.source }}</div>
+</div>
+</sc-for>
+
+<div style="padding:15px 16px 8px;display:flex;align-items:center;gap:9px">
+<span style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9c3f2f">Conflicts</span>
+<span style="flex:1;height:1px;background:#edeae5"></span>
+</div>
+<sc-for list="{{ conflicts }}" as="s" hint-placeholder-count="3">
+<div onClick="{{ s.toggle }}" style="margin:0 11px 6px;padding:10px 11px 10px 12px;border:1px solid {{ s.border }};border-left:2px solid #9c3f2f;background:{{ s.bg }};border-radius:6px;cursor:pointer">
+<div style="display:flex;align-items:baseline;gap:9px">
+<div style="flex:1;font:500 12px/1.35 'Helvetica Neue',Helvetica,sans-serif">{{ s.title }}</div>
+<span style="font:400 9.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#9c3f2f;flex:none">{{ s.kind }}</span>
+</div>
+<div style="margin:5px 0 0;font:400 11px/1.45 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ s.detail }}</div>
+</div>
+</sc-for>
+
+
+
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;min-height:0;background:#f4f2ee">
+
+<div style="flex:none;background:#fdfcfa;border-bottom:1px solid #e2ded7;padding:13px 18px 14px">
+<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:11px">
+<span style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#544e47">Ownership groups</span>
+<span style="font:400 10.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#9c3f2f">{{ groupsWarning }}</span>
+<span style="flex:1"></span>
+<span style="font:400 10.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">{{ groupsTotal }}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div onClick="{{ g.select }}" style="padding:12px 13px;border:1px solid {{ g.border }};border-radius:7px;background:{{ g.bg }};cursor:pointer;box-shadow:{{ g.ring }}">
+<div style="display:flex;align-items:baseline;gap:8px">
+<span style="font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#1c1a18;flex:1">{{ g.name }}</span>
+<span style="font:500 15px/1 'JetBrains Mono',ui-monospace,monospace;color:{{ g.pctColor }}">{{ g.pct }}</span>
+</div>
+<div style="margin-top:9px;height:6px;border-radius:3px;background:#edeae5;overflow:hidden;display:flex">
+<span style="width:{{ g.pct }};background:{{ g.barColor }}"></span>
+<span style="flex:1;background:{{ g.gapFill }};background-size:6px 6px"></span>
+</div>
+<div style="margin-top:8px;display:flex;align-items:baseline;gap:7px">
+<span style="width:5px;height:5px;border-radius:50%;background:{{ g.statusColor }};flex:none"></span>
+<span style="font:500 11px/1.4 'Helvetica Neue',Helvetica,sans-serif;color:{{ g.statusColor }};flex:1">{{ g.status }}</span>
+</div>
+<div style="margin-top:6px;font:400 10px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#948e86">{{ g.accounts }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="flex:none;background:#fdfcfa;border-bottom:1px solid #e2ded7;padding:11px 18px 0">
+<div style="display:flex;align-items:flex-end;gap:16px">
+<div style="display:flex;gap:2px;flex:none">
+<sc-for list="{{ tabs2 }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.go }}" style="flex:none;white-space:nowrap;font:{{ t.weight }} 12.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:8px 11px 11px;background:none;border:none;border-bottom:2px solid {{ t.under }};color:{{ t.color }};cursor:pointer">{{ t.label }}<span style="font:400 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#b0aaa2;margin-left:7px">{{ t.count }}</span></button>
+</sc-for>
+</div>
+<div style="flex:1;min-width:0"></div>
+<div style="display:flex;align-items:center;gap:7px;padding:0 0 8px;min-width:0;overflow:hidden">
+<input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search catalog" style="flex:none;font:400 12px/1 'Helvetica Neue',Helvetica,sans-serif;padding:7px 10px;width:150px;border:1px solid #d7d2ca;border-radius:5px;background:#fdfcfa;color:#1c1a18;outline:none"></input>
+<button onClick="{{ clearFilters }}" style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:7px 10px;background:{{ clearBg }};border:1px solid {{ clearBorder }};border-radius:5px;color:{{ clearColor }};cursor:pointer">Clear all filters</button>
+</div>
+</div>
+</div>
+
+<div style="flex:none;background:#fdfcfa;border-bottom:1px solid #e2ded7;padding:10px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span style="flex:none;font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#948e86">{{ filterLabel }}</span>
+<sc-for list="{{ filterChips }}" as="f" hint-placeholder-count="6">
+<button onClick="{{ f.toggle }}" style="flex:none;white-space:nowrap;font:500 10.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:6px 9px;background:{{ f.bg }};border:1px solid {{ f.border }};border-radius:11px;color:{{ f.color }};cursor:pointer">{{ f.label }}</button>
+</sc-for>
+<span style="flex:1"></span>
+<span style="flex:none;font:400 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#b0aaa2">{{ resultCount }}</span>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto;padding:12px 18px 20px">
+<sc-if value="{{ onFunds }}" hint-placeholder-val="{{ true }}">
+<div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 82px 60px 72px 132px;gap:12px;padding:0 13px 8px;font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#b0aaa2">
+<div>Instrument</div><div style="text-align:right">Yield</div><div style="text-align:right">Fee</div><div style="text-align:right">Risk</div><div></div>
+</div>
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+<div style="background:#fdfcfa;border:1px solid {{ p.border }};border-radius:7px;margin-bottom:7px;opacity:{{ p.opacity }}">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 82px 60px 72px 132px;gap:12px;align-items:center;padding:12px 13px">
+<div style="display:flex;align-items:center;gap:10px;min-width:0">
+<span style="width:7px;height:7px;border-radius:50%;background:{{ p.dot }};flex:none"></span>
+<div style="min-width:0">
+<div style="display:flex;align-items:baseline;gap:9px">
+<span style="font:500 13.5px/1.2 Newsreader,Georgia,serif">{{ p.name }}</span>
+<span style="font:500 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a">{{ p.ticker }}</span>
+</div>
+<div style="margin-top:4px;font:400 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">{{ p.meta }}</div>
+</div>
+</div>
+<div style="text-align:right;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace">{{ p.yield }}</div>
+<div style="text-align:right;font:400 12px/1 'JetBrains Mono',ui-monospace,monospace;color:#544e47">{{ p.fee }}</div>
+<div style="text-align:right;font:400 12px/1 'JetBrains Mono',ui-monospace,monospace;color:{{ p.riskColor }}">{{ p.risk }}</div>
+<div style="display:flex;justify-content:flex-end;gap:5px">
+<button onClick="{{ p.fav }}" style="font:400 12px/1 'Helvetica Neue',Helvetica,sans-serif;width:26px;height:26px;background:#fdfcfa;border:1px solid #e2ded7;border-radius:5px;color:{{ p.favColor }};cursor:pointer">&#9733;</button>
+<button onClick="{{ p.add }}" style="flex:none;white-space:nowrap;font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:0 11px;height:26px;background:{{ p.addBg }};border:1px solid {{ p.addBorder }};border-radius:5px;color:{{ p.addColor }};cursor:pointer">{{ p.addLabel }}</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ onStrategies }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ strategyCards }}" as="c" hint-placeholder-count="5">
+<div style="background:#fdfcfa;border:1px solid #e2ded7;border-radius:7px;padding:14px 15px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:center">
+<div style="min-width:0">
+<div style="font:500 14px/1.2 Newsreader,Georgia,serif">{{ c.name }}</div>
+<div style="margin-top:6px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ c.detail }}</div>
+<div style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{ c.tags }}" as="t" hint-placeholder-count="3">
+<span style="font:400 9.5px/1 'JetBrains Mono',ui-monospace,monospace;padding:5px 7px;border:1px solid #e8e4de;border-radius:10px;color:#7d776f">{{ t.label }}</span>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px">
+<span style="font:400 10px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#b0aaa2;text-align:right">{{ c.tickers }}</span>
+<button onClick="{{ c.add }}" style="flex:none;white-space:nowrap;font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:7px 11px;background:#fdfcfa;border:1px solid #d7d2ca;border-radius:5px;color:#1c1a18;cursor:pointer" style-hover="border-color:#8a4b2a;color:#8a4b2a">{{ c.addLabel }}</button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ noStrategies }}" hint-placeholder-val="{{ false }}">
+<div style="padding:34px;text-align:center;border:1px dashed #d7d2ca;border-radius:7px;font:400 12px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#a09a92">No strategy matches these filters.</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ onSecurities }}" hint-placeholder-val="{{ false }}">
+<div>
+<p style="margin:0 0 12px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#948e86">{{ secLine }}</p>
+<sc-for list="{{ securities }}" as="p" hint-placeholder-count="2">
+<div style="background:#fdfcfa;border:1px solid #e2ded7;border-radius:7px;margin-bottom:7px;padding:12px 13px;display:grid;grid-template-columns:minmax(0,1fr) 82px 72px 132px;gap:12px;align-items:center">
+<div style="min-width:0">
+<div style="display:flex;align-items:baseline;gap:9px"><span style="font:500 13.5px/1.2 Newsreader,Georgia,serif">{{ p.name }}</span><span style="font:500 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a">{{ p.ticker }}</span></div>
+<div style="margin-top:4px;font:400 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">{{ p.meta }}</div>
+</div>
+<div style="text-align:right;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace">{{ p.yield }}</div>
+<div style="text-align:right;font:400 12px/1 'JetBrains Mono',ui-monospace,monospace;color:{{ p.riskColor }}">{{ p.risk }}</div>
+<div style="display:flex;justify-content:flex-end"><button onClick="{{ p.add }}" style="flex:none;white-space:nowrap;font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:0 11px;height:26px;background:{{ p.addBg }};border:1px solid {{ p.addBorder }};border-radius:5px;color:{{ p.addColor }};cursor:pointer">{{ p.addLabel }}</button></div>
+</div>
+</sc-for>
+<button style="width:100%;padding:12px;background:none;border:1px dashed #d7d2ca;border-radius:7px;font:500 12px/1 'Helvetica Neue',Helvetica,sans-serif;color:#544e47;cursor:pointer" style-hover="border-color:#8a4b2a;color:#8a4b2a">+ Add a security by ticker or CUSIP</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ onBlocks }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="4">
+<div style="background:#fdfcfa;border:1px solid #e2ded7;border-radius:7px;padding:14px 15px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+<div style="font:500 14px/1.2 Newsreader,Georgia,serif">{{ b.name }}</div>
+<span style="font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#948e86;flex:none">{{ b.kind }}</span>
+</div>
+<div style="margin-top:8px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ b.detail }}</div>
+<div style="margin-top:10px;font:400 10px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#a09a92">{{ b.holdings }}</div>
+<div style="margin-top:12px;display:flex;align-items:center;gap:9px">
+<span style="font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace">{{ b.weight }}</span>
+<span style="flex:1;height:4px;background:#edeae5;border-radius:2px;overflow:hidden"><span style="display:block;height:4px;width:{{ b.weight }};background:#8a4b2a"></span></span>
+<button onClick="{{ b.add }}" style="font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:0 10px;height:26px;background:#fdfcfa;border:1px solid #d7d2ca;border-radius:5px;cursor:pointer">Drop in</button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ onByRisk }}" hint-placeholder-val="{{ false }}">
+<div>
+<p style="margin:0 0 12px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#948e86">How you have built for each risk profile before. Nothing here is matched to this client.</p>
+<div style="background:#fdfcfa;border:1px solid #e2ded7;border-radius:7px;padding:16px 18px;max-width:760px">
+<div style="display:flex;flex-direction:column;gap:11px">
+<sc-for list="{{ classBriefs }}" as="cl" hint-placeholder-count="3">
+<div style="padding-bottom:11px;border-bottom:1px solid {{ cl.rule }}">
+<div style="display:flex;align-items:baseline;gap:8px">
+<span style="flex:1;font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8a4b2a">{{ cl.label }}</span>
+<span style="flex:none;font:400 9.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#b0aaa2">{{ cl.count }}</span>
+</div>
+<div style="margin-top:7px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ cl.brief }}</div>
+<div style="margin-top:9px;display:flex;align-items:center;gap:8px">
+<button onClick="{{ cl.add }}" style="flex:none;white-space:nowrap;font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:6px 10px;background:{{ cl.addBg }};border:1px solid {{ cl.addBorder }};border-radius:5px;color:{{ cl.addColor }};cursor:pointer">{{ cl.addLabel }}</button>
+<span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 10px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#b0aaa2">{{ cl.tickers }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ onFavorites }}" hint-placeholder-val="{{ false }}">
+<div>
+<p style="margin:0 0 12px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#948e86">Starred instruments follow you across clients.</p>
+<sc-for list="{{ favorites }}" as="p" hint-placeholder-count="2">
+<div style="background:#fdfcfa;border:1px solid #e2ded7;border-radius:7px;margin-bottom:7px;padding:12px 13px;display:grid;grid-template-columns:minmax(0,1fr) 82px 72px 132px;gap:12px;align-items:center">
+<div style="min-width:0">
+<div style="display:flex;align-items:baseline;gap:9px"><span style="font:500 13.5px/1.2 Newsreader,Georgia,serif">{{ p.name }}</span><span style="font:500 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a">{{ p.ticker }}</span></div>
+<div style="margin-top:4px;font:400 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">{{ p.meta }}</div>
+</div>
+<div style="text-align:right;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace">{{ p.yield }}</div>
+<div style="text-align:right;font:400 12px/1 'JetBrains Mono',ui-monospace,monospace;color:{{ p.riskColor }}">{{ p.risk }}</div>
+<div style="display:flex;justify-content:flex-end;gap:5px">
+<button onClick="{{ p.fav }}" style="font:400 12px/1 'Helvetica Neue',Helvetica,sans-serif;width:26px;height:26px;background:#fdfcfa;border:1px solid #e2ded7;border-radius:5px;color:{{ p.favColor }};cursor:pointer">&#9733;</button>
+<button onClick="{{ p.add }}" style="flex:none;white-space:nowrap;font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:0 11px;height:26px;background:{{ p.addBg }};border:1px solid {{ p.addBorder }};border-radius:5px;color:{{ p.addColor }};cursor:pointer">{{ p.addLabel }}</button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ noFavorites }}" hint-placeholder-val="{{ false }}">
+<div style="padding:34px;text-align:center;border:1px dashed #d7d2ca;border-radius:7px;font:400 12px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#a09a92">Nothing starred yet.</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+
+<div style="flex:none;border-top:1px solid #e2ded7;background:#fdfcfa;padding:12px 18px 14px;max-height:246px;overflow-y:auto">
+<div style="display:flex;align-items:baseline;gap:11px;margin-bottom:10px;flex-wrap:nowrap">
+<span style="flex:none;white-space:nowrap;font:500 14px/1 Newsreader,Georgia,serif">{{ trayTitle }}</span>
+<span style="flex:none;white-space:nowrap;font:400 10.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">{{ trayStep }}</span>
+<span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 11px/1.3 'Helvetica Neue',Helvetica,sans-serif;color:#948e86;text-align:right">Enter weights below &mdash; groups update as you type</span>
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+<span style="flex:none;white-space:nowrap;font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:5px 9px;border:1px solid #ecdcd7;background:#fdf6f4;border-radius:11px;color:#9c3f2f">{{ openLine }}</span>
+</sc-if>
+<span style="flex:none;white-space:nowrap;font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:5px 9px;border:1px solid {{ unassignedBorder }};background:{{ unassignedBg }};border-radius:11px;color:{{ unassignedColor }}">{{ unassignedLine }}</span>
+<button onClick="{{ fillTo100 }}" title="{{ fillHint }}" style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:7px 11px;background:#fdfcfa;border:1px solid #d7d2ca;border-radius:5px;color:#1c1a18;cursor:pointer" style-hover="border-color:#8a4b2a;color:#8a4b2a">{{ fillLabel }}</button>
+<button style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:7px 11px;background:#fdfcfa;border:1px solid #d7d2ca;border-radius:5px;color:#1c1a18;cursor:pointer">Save as block</button>
+<button onClick="{{ nextGo }}" style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:7px 12px;background:{{ nextBg }};border:1px solid {{ nextBg }};border-radius:5px;color:#fdfcfa;cursor:pointer">{{ nextLabel }}</button>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 84px 74px 24px;gap:12px;padding:0 12px 7px;font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#b0aaa2">
+<div>Holding</div><div style="text-align:right">Weight %</div><div style="text-align:right">Value</div><div></div>
+</div>
+<sc-for list="{{ draft }}" as="d" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 84px 74px 24px;gap:12px;align-items:center;padding:9px 12px;border:1px solid {{ d.border }};border-radius:6px;margin-bottom:6px;background:{{ d.bg }}">
+<div style="min-width:0">
+<div style="font:500 13px/1.2 Newsreader,Georgia,serif">{{ d.name }}</div>
+<div style="margin-top:3px;font:600 9px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:{{ d.groupColor }}">{{ d.group }}</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:flex-end;gap:3px">
+<input value="{{ d.weightVal }}" onChange="{{ d.setWeight }}" style="width:46px;text-align:right;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;padding:5px 6px;border:1px solid {{ d.inputBorder }};border-radius:4px;background:#fff;color:#1c1a18;outline:none"></input>
+<span style="font:400 11px/1 'JetBrains Mono',ui-monospace,monospace;color:#a09a92">%</span>
+</div>
+<div style="text-align:right;font:400 11.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#544e47">{{ d.value }}</div>
+<div onClick="{{ d.remove }}" style="font:400 13px/1 'Helvetica Neue',Helvetica,sans-serif;color:#b0aaa2;cursor:pointer;text-align:right">&times;</div>
+</div>
+</sc-for>
+<sc-if value="{{ emptyDraft }}" hint-placeholder-val="{{ false }}">
+<div style="padding:22px;text-align:center;border:1px dashed #d7d2ca;border-radius:6px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#b0aaa2">{{ emptyLine }}</div>
+</sc-if>
+</div>
+</div>
+
+<div style="border-left:1px solid #e2ded7;background:#f7f5f2;display:flex;flex-direction:column;min-height:0">
+<div style="flex:none;padding:14px 16px 12px;border-bottom:1px solid #e2ded7;background:#fdfcfa">
+<div style="display:flex;align-items:baseline;gap:9px">
+<div style="font:500 14px/1 Newsreader,Georgia,serif;flex:1">Ask about this client</div>
+<span style="font:400 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">22% rail</span>
+</div>
+<p style="margin:8px 0 0;font:400 11px/1.45 'Helvetica Neue',Helvetica,sans-serif;color:#948e86">Answers quote the file. It does not propose holdings.</p>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ chat }}" as="c" hint-placeholder-count="4">
+<div style="align-self:{{ c.align }};max-width:92%;padding:10px 12px;border-radius:7px;background:{{ c.bg }};border:1px solid {{ c.border }}">
+<div style="font:400 11.5px/1.55 'Helvetica Neue',Helvetica,sans-serif;color:#1c1a18">{{ c.text }}</div>
+<sc-if value="{{ c.hasSource }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:8px;padding-top:7px;border-top:1px solid #edeae5;font:400 9.5px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#a09a92">{{ c.source }}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="flex:none;border-top:1px solid #e2ded7;padding:12px 14px;background:#fdfcfa">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+<sc-for list="{{ chatChips }}" as="ch" hint-placeholder-count="3">
+<span style="font:400 10.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:6px 8px;border:1px solid #e2ded7;border-radius:11px;color:#544e47;background:#fff;cursor:pointer">{{ ch.label }}</span>
+</sc-for>
+</div>
+<input placeholder="Ask a question about the file" style="width:100%;font:400 12px/1 'Helvetica Neue',Helvetica,sans-serif;padding:10px;border:1px solid #d7d2ca;border-radius:5px;background:#fff;color:#1c1a18;outline:none"></input>
+</div>
+</div>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ onResearch }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:322px minmax(0,1fr)">
+<div style="border-right:1px solid #e2ded7;background:#fdfcfa;display:flex;flex-direction:column;min-height:0">
+<div style="flex:none;padding:15px 16px 13px;border-bottom:1px solid #edeae5">
+<div style="font:500 14px/1 Newsreader,Georgia,serif">Your strategies</div>
+<p style="margin:8px 0 0;font:400 11px/1.45 'Helvetica Neue',Helvetica,sans-serif;color:#948e86">{{ loadedLine }}</p>
+<input value="{{ researchQuery }}" onChange="{{ setResearchQuery }}" placeholder="Search all strategies to add" style="margin-top:11px;width:100%;font:400 12px/1 'Helvetica Neue',Helvetica,sans-serif;padding:8px 10px;border:1px solid #d7d2ca;border-radius:5px;background:#fff;color:#1c1a18;outline:none"></input>
+<p style="margin:9px 0 0;font:400 10.5px/1.4 'Helvetica Neue',Helvetica,sans-serif;color:#b0aaa2">Tick one to read the desk note. Tick several to compare them and apply them together.</p>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:10px 0 18px">
+<div style="padding:11px 16px 7px;display:flex;align-items:center;gap:9px">
+<span style="font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#544e47">{{ listHeading }}</span>
+<span style="flex:1;height:1px;background:#edeae5"></span>
+</div>
+<sc-for list="{{ researchList }}" as="r" hint-placeholder-count="4">
+<div style="margin:0 12px 6px;padding:11px 12px;border:1px solid {{ r.border }};background:{{ r.bg }};border-radius:6px;display:flex;align-items:flex-start;gap:9px">
+<span onClick="{{ r.toggle }}" style="width:12px;height:12px;border-radius:3px;border:1px solid {{ r.boxBorder }};background:{{ r.boxBg }};flex:none;margin-top:3px;cursor:pointer"></span>
+<div onClick="{{ r.toggle }}" style="flex:1;min-width:0;cursor:pointer">
+<div style="font:500 12px/1.35 'Helvetica Neue',Helvetica,sans-serif">{{ r.name }}</div>
+<div style="margin-top:6px;font:400 9.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#a09a92">{{ r.tagLine }}</div>
+</div>
+<span onClick="{{ r.star }}" title="{{ r.starTitle }}" style="flex:none;font:400 13px/1 'Helvetica Neue',Helvetica,sans-serif;color:{{ r.starColor }};cursor:pointer">&#9733;</span>
+</div>
+</sc-for>
+<sc-if value="{{ noResearchResults }}" hint-placeholder-val="{{ false }}">
+<div style="margin:0 12px;padding:22px 12px;text-align:center;border:1px dashed #d7d2ca;border-radius:6px;font:400 11px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#b0aaa2">No strategy matches that search.</div>
+</sc-if>
+</div>
+</div>
+
+<div style="min-height:0;overflow-y:auto;padding:18px 20px 26px;background:#f4f2ee">
+<sc-if value="{{ hasPending }}" hint-placeholder-val="{{ false }}">
+<div style="margin-bottom:16px;max-width:1000px;background:#fdf6f4;border:1px solid #ecdcd7;border-left:2px solid #9c3f2f;border-radius:7px;padding:14px 16px">
+<div style="font:500 12.5px/1.4 'Helvetica Neue',Helvetica,sans-serif;color:#1c1a18">{{ pendingTitle }}</div>
+<div style="margin-top:7px;font:400 11.5px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ pendingDetail }}</div>
+<div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<button onClick="{{ pendingReplace }}" style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:8px 11px;background:#8a4b2a;border:1px solid #8a4b2a;border-radius:5px;color:#fdfcfa;cursor:pointer">Replace what is there</button>
+<button onClick="{{ pendingAdd }}" style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:8px 11px;background:#fff;border:1px solid #d7d2ca;border-radius:5px;color:#1c1a18;cursor:pointer">Add alongside</button>
+<button onClick="{{ pendingCancel }}" style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:8px 11px;background:none;border:1px solid transparent;border-radius:5px;color:#948e86;cursor:pointer">Cancel</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ oneSelected }}" hint-placeholder-val="{{ true }}">
+<div style="background:#fdfcfa;border:1px solid #e2ded7;border-radius:8px;padding:22px 24px;max-width:860px">
+<div style="font:500 20px/1.25 Newsreader,Georgia,serif">{{ deskName }}</div>
+<div style="margin-top:7px;font:400 10.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">{{ deskTagLine }}</div>
+<p style="margin:16px 0 0;font:400 13px/1.6 'Helvetica Neue',Helvetica,sans-serif;color:#544e47;max-width:62ch;text-wrap:pretty">{{ deskWhat }}</p>
+<div style="margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<sc-for list="{{ deskStats }}" as="d" hint-placeholder-count="4">
+<div style="padding:12px 13px;border:1px solid #edeae5;border-radius:6px;background:#faf8f5">
+<div style="font:600 9px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#a09a92">{{ d.label }}</div>
+<div style="margin-top:7px;font:500 16px/1 'JetBrains Mono',ui-monospace,monospace">{{ d.value }}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+<div>
+<div style="font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#948e86">Holds</div>
+<div style="margin-top:9px;display:flex;flex-direction:column;gap:7px">
+<sc-for list="{{ deskHoldings }}" as="h" hint-placeholder-count="2">
+<div style="display:flex;align-items:baseline;gap:9px;font:400 12px/1.4 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">
+<span style="flex:none;font:500 10px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a;width:64px">{{ h.ticker }}</span>
+<span style="flex:1">{{ h.name }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#948e86">Where it fits, where it does not</div>
+<p style="margin:9px 0 0;font:400 12px/1.55 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ deskFit }}</p>
+</div>
+</div>
+<div style="margin-top:24px;padding-top:18px;border-top:1px solid #edeae5;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="flex:none;white-space:nowrap;font:500 12px/1.3 'Helvetica Neue',Helvetica,sans-serif;color:#1c1a18">Decided on this one? Put it in</span>
+<sc-for list="{{ deskUse }}" as="u" hint-placeholder-count="3">
+<button onClick="{{ u.go }}" style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:8px 11px;background:#fdfcfa;border:1px solid #d7d2ca;border-radius:5px;color:#1c1a18;cursor:pointer" style-hover="border-color:#8a4b2a;color:#8a4b2a">{{ u.label }}</button>
+</sc-for>
+<span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 10.5px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#b0aaa2">{{ deskUseHint }}</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ manySelected }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fdfcfa;border:1px solid #e2ded7;border-radius:8px;padding:20px 22px;max-width:1000px">
+<div style="font:500 18px/1.25 Newsreader,Georgia,serif">Comparison</div>
+<div style="margin-top:18px;display:grid;grid-template-columns:{{ cmpCols }};gap:0">
+<sc-for list="{{ cmpCells }}" as="c" hint-placeholder-count="12">
+<div style="padding:11px 12px;border-bottom:1px solid #edeae5;font:{{ c.font }};color:{{ c.color }};background:{{ c.bg }};text-align:{{ c.align }}">{{ c.text }}</div>
+</sc-for>
+</div>
+<div style="margin-top:18px;padding-top:16px;border-top:1px solid #edeae5;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="flex:none;white-space:nowrap;font:500 12px/1.3 'Helvetica Neue',Helvetica,sans-serif;color:#1c1a18">{{ cmpAllLabel }}</span>
+<sc-for list="{{ cmpAllUses }}" as="u" hint-placeholder-count="3">
+<button onClick="{{ u.go }}" style="flex:none;white-space:nowrap;font:500 11.5px/1 'Helvetica Neue',Helvetica,sans-serif;padding:8px 11px;background:#fdfcfa;border:1px solid #d7d2ca;border-radius:5px;color:#1c1a18;cursor:pointer" style-hover="border-color:#8a4b2a;color:#8a4b2a">{{ u.label }}</button>
+</sc-for>
+<span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 10.5px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#b0aaa2">{{ cmpAllHint }}</span>
+</div>
+
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:9px">
+<span style="font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#948e86">Or one at a time</span>
+<sc-for list="{{ cmpUse }}" as="c" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 12px/1.3 'Helvetica Neue',Helvetica,sans-serif">{{ c.name }}</span>
+<sc-for list="{{ c.uses }}" as="u" hint-placeholder-count="3">
+<button onClick="{{ u.go }}" style="flex:none;white-space:nowrap;font:500 11px/1 'Helvetica Neue',Helvetica,sans-serif;padding:7px 10px;background:#fdfcfa;border:1px solid #d7d2ca;border-radius:5px;color:#1c1a18;cursor:pointer" style-hover="border-color:#8a4b2a;color:#8a4b2a">{{ u.label }}</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<p style="margin:16px 0 0;font:400 11px/1.5 'Helvetica Neue',Helvetica,sans-serif;color:#948e86">Figures are the desk's rolling three-year numbers for the named holdings, not a projection for this client.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ noneSelected }}" hint-placeholder-val="{{ false }}">
+<div style="padding:60px;text-align:center;border:1px dashed #d7d2ca;border-radius:8px;font:400 12.5px/1.6 'Helvetica Neue',Helvetica,sans-serif;color:#a09a92">Select a strategy on the left.</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ onTransition }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px">
+<div style="min-height:0;overflow-y:auto;padding:18px 20px 26px">
+<div style="display:flex;align-items:baseline;gap:11px;margin-bottom:14px">
+<span style="font:500 16px/1 Newsreader,Georgia,serif">Current positions</span>
+<span style="font:400 10.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#948e86">held today &middot; $4.24M</span>
+</div>
+<sc-for list="{{ accounts }}" as="a" hint-placeholder-count="3">
+<div style="margin-bottom:14px;background:#fdfcfa;border:1px solid #e2ded7;border-radius:8px;overflow:hidden">
+<div style="padding:12px 14px;border-bottom:1px solid #edeae5;display:flex;align-items:baseline;gap:10px;background:#faf8f5">
+<span style="font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8a4b2a">{{ a.group }}</span>
+<span style="flex:1;font:500 13.5px/1.2 Newsreader,Georgia,serif">{{ a.name }}</span>
+<span style="font:500 11.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#544e47">{{ a.value }}</span>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 78px 78px 96px 122px;gap:12px;padding:9px 14px 7px;font:600 9px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#b0aaa2">
+<div>Position</div><div style="text-align:right">Value</div><div style="text-align:right">Weight</div><div style="text-align:right">Unrealised</div><div>Action</div>
+</div>
+<sc-for list="{{ a.positions }}" as="pos" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 78px 78px 96px 122px;gap:12px;align-items:center;padding:9px 14px;border-top:1px solid #f2efeb">
+<div style="min-width:0;display:flex;align-items:baseline;gap:9px">
+<span style="flex:none;font:500 10px/1 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a;width:58px">{{ pos.ticker }}</span>
+<span style="flex:1;font:400 12px/1.35 'Helvetica Neue',Helvetica,sans-serif;color:#1c1a18">{{ pos.name }}</span>
+</div>
+<div style="text-align:right;font:400 11.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#544e47">{{ pos.value }}</div>
+<div style="text-align:right;font:400 11.5px/1 'JetBrains Mono',ui-monospace,monospace;color:#544e47">{{ pos.weight }}</div>
+<div style="text-align:right;font:400 11.5px/1 'JetBrains Mono',ui-monospace,monospace;color:{{ pos.gainColor }}">{{ pos.gain }}</div>
+<div style="display:flex;align-items:center;gap:7px">
+<span style="width:6px;height:6px;border-radius:50%;background:{{ pos.actionColor }};flex:none"></span>
+<span style="font:500 11px/1.3 'Helvetica Neue',Helvetica,sans-serif;color:{{ pos.actionColor }}">{{ pos.action }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+
+<div style="border-left:1px solid #e2ded7;background:#fdfcfa;min-height:0;overflow-y:auto;padding:18px 18px 24px">
+<div style="font:500 15px/1 Newsreader,Georgia,serif">Overlap with the proposal</div>
+<p style="margin:8px 0 0;font:400 11px/1.45 'Helvetica Neue',Helvetica,sans-serif;color:#948e86">What the client already holds that the proposal keeps.</p>
+<div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ overlapStats }}" as="o" hint-placeholder-count="4">
+<div>
+<div style="display:flex;align-items:baseline;gap:8px">
+<span style="flex:1;font:400 11.5px/1.3 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ o.label }}</span>
+<span style="flex:none;font:500 13px/1 'JetBrains Mono',ui-monospace,monospace;color:{{ o.color }}">{{ o.value }}</span>
+</div>
+<div style="margin-top:6px;height:5px;border-radius:3px;background:#edeae5;overflow:hidden"><span style="display:block;height:5px;width:{{ o.bar }};background:{{ o.color }}"></span></div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid #edeae5">
+<div style="font:600 9.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#948e86">Keeps</div>
+<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ keeps }}" as="k" hint-placeholder-count="3">
+<div style="display:flex;align-items:baseline;gap:9px">
+<span style="flex:none;font:500 10px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#8a4b2a;width:58px">{{ k.ticker }}</span>
+<span style="flex:1;font:400 11.5px/1.45 'Helvetica Neue',Helvetica,sans-serif;color:#544e47">{{ k.reason }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<p style="margin:24px 0 0;font:400 12px/1.6 'Helvetica Neue',Helvetica,sans-serif;color:#7d776f;max-width:860px">Try next: &ldquo;let me set the prior-proposal filters myself&rdquo; &middot; &ldquo;make unassigned money block the send&rdquo; &middot; &ldquo;show a fourth ownership group for trusts&rdquo;</p>
+
+</section>
+
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1660,&quot;height&quot;:1360}}">
+const C = {ink:'#1c1a18', mid:'#544e47', mute:'#948e86', line:'#e2ded7', pos:'#4a6b52', warn:'#9c3f2f', accent:'#8a4b2a', neutral:'#948e86'};
+
+const SIGNALS = [
+  {id:'p1', group:'pitch', date:'12 Aug', tone:'neutral', title:'Structured note idea, parked', detail:'Presented a 5y buffered income note. Client asked to see it again "with the downside in plain numbers".', source:'Call notes 12 Aug 2026 · Whitfield review'},
+  {id:'p2', group:'pitch', date:'04 Jun', tone:'pos', title:'Municipal income pitch accepted', detail:'Agreed in principle to shift taxable bond exposure into munis in the joint account.', source:'Meeting summary 4 Jun 2026'},
+  {id:'p3', group:'pitch', date:'19 Feb', tone:'warn', title:'Alternatives declined', detail:'Declined a private credit interval fund. Reason given: lock-up.', source:'Call notes 19 Feb 2026'},
+  {id:'s1', group:'soft', date:'12 Aug', tone:'neutral', title:'Interest in structured notes', detail:'Raised notes unprompted, twice in two meetings. Wants defined outcomes, not upside.', source:'Call notes 12 Aug · 4 Jun 2026'},
+  {id:'s2', group:'soft', date:'09 Aug', tone:'pos', title:'NOBL on client shopping list', detail:'Client emailed a watchlist with NOBL at the top, annotated "steady raisers".', source:'Client email 9 Aug 2026 · attachment'},
+  {id:'s3', group:'soft', date:'28 Jul', tone:'warn', title:'IRA opened for options', detail:'Self-directed IRA opened and options trading level 2 requested. No advisor involvement.', source:'Account event feed · 28 Jul 2026'},
+  {id:'s4', group:'soft', date:'04 Jun', tone:'warn', title:'QQQ soft rejection', detail:'"Too much of a rollercoaster at my age." Did not rule it out; objected to volatility, not the sector.', source:'Call notes 4 Jun 2026'},
+  {id:'c1', group:'conflict', kind:'Profile vs. behavior', tone:'warn', title:'Risk-averse profile, options account', detail:'Profile is 3/10 and retirement income phase, yet the client opened an options-enabled IRA on their own.', source:'Risk questionnaire Mar 2026 vs. account event 28 Jul'},
+  {id:'c2', group:'conflict', kind:'Proprietary', tone:'warn', title:'Proprietary products in scope', detail:'Three products in this catalog are in-house issues. Best-execution rationale must be recorded whenever one is used.', source:'Firm policy IPS-114 §4'},
+  {id:'c3', group:'conflict', kind:'Held away', tone:'warn', title:'Held-away concentration', detail:'Aggregated feed shows ~11% of net worth in a single employer stock, outside our models.', source:'Held-away aggregation · updated 1 Aug'}
+];
+
+const PRODUCTS = [
+  {id:'wbsn', name:'Income Builder Note, 5y', ticker:'WBSN27', meta:'Structured note · 20% buffer · in-house', yield:'6.80%', fee:'1.20%', risk:'6 / 10', prop:true, kind:'note',
+   marks:{s1:{tone:'pos',label:'Matches',text:'Client raised structured notes unprompted, twice.',source:'call notes 12 Aug'},
+          c2:{tone:'warn',label:'Conflict',text:'In-house issue. Best-execution rationale required.',source:'IPS-114 §4'},
+          c1:{tone:'warn',label:'Conflict',text:'Principal at risk beyond a 3/10 tolerance without a documented exception.',source:'risk questionnaire Mar 2026'},
+          p1:{tone:'neutral',label:'History',text:'Already shown once and parked pending plain-numbers downside.',source:'call notes 12 Aug'}}},
+  {id:'nobl', name:'Dividend Aristocrats ETF', ticker:'NOBL', meta:'ETF · US large cap · 0.35% ER', yield:'2.10%', fee:'0.35%', risk:'4 / 10', kind:'equity',
+   marks:{s2:{tone:'pos',label:'Requested',text:'Top of the watchlist the client sent, annotated "steady raisers".',source:'client email 9 Aug'},
+          s4:{tone:'pos',label:'Answers',text:'Lower realised vol than QQQ — addresses the objection rather than the sector.',source:'call notes 4 Jun'}}},
+  {id:'muni', name:'Intermediate Muni Ladder', ticker:'SMA-MUNI', meta:'SMA · 4–9y ladder · AA avg', yield:'3.45%', fee:'0.30%', risk:'2 / 10', kind:'fixed',
+   marks:{p2:{tone:'pos',label:'Agreed',text:'Client already agreed in principle to shift taxable bonds into munis.',source:'meeting summary 4 Jun'}}},
+  {id:'tsy', name:'Treasury Ladder, 1–5y', ticker:'SMA-UST', meta:'SMA · direct treasuries', yield:'4.05%', fee:'0.15%', risk:'1 / 10', kind:'fixed', marks:{}},
+  {id:'wcbf', name:'Core Bond Fund', ticker:'WCBFX', meta:'Mutual fund · in-house · Inst.', yield:'4.20%', fee:'0.52%', risk:'3 / 10', prop:true, kind:'fixed',
+   marks:{c2:{tone:'warn',label:'Conflict',text:'In-house fund. Best-execution rationale required.',source:'IPS-114 §4'}}},
+  {id:'pfd', name:'Preferred Securities ETF', ticker:'PFFD', meta:'ETF · preferred · 0.23% ER', yield:'5.90%', fee:'0.23%', risk:'5 / 10', kind:'fixed', marks:{}},
+  {id:'dia', name:'Deferred Income Annuity, 5y defer', ticker:'DIA-5', meta:'Insurance · in-house carrier', yield:'7.10%', fee:'—', risk:'2 / 10', prop:true, kind:'income',
+   marks:{c2:{tone:'warn',label:'Conflict',text:'Affiliated carrier. Commission disclosure required.',source:'IPS-114 §4'}}},
+  {id:'qqq', name:'Nasdaq-100 ETF', ticker:'QQQ', meta:'ETF · US growth · 0.20% ER', yield:'0.55%', fee:'0.20%', risk:'8 / 10', kind:'equity',
+   marks:{s4:{tone:'warn',label:'Rejected',text:'Soft rejection on volatility, not sector. Reintroduce only in a buffered wrapper.',source:'call notes 4 Jun'},
+          c1:{tone:'warn',label:'Conflict',text:'8/10 risk against a 3/10 tolerance.',source:'risk questionnaire Mar 2026'}}},
+  {id:'emp', name:'Employer stock (held away)', ticker:'PRIVATE', meta:'Individual security · outside advisory', yield:'1.80%', fee:'—', risk:'9 / 10', kind:'equity',
+   marks:{c3:{tone:'warn',label:'Conflict',text:'~11% of net worth already. Any addition compounds single-name concentration.',source:'held-away feed 1 Aug'}}}
+];
+
+const BLOCKS = [
+  {name:'Retirement income core', kind:'Sleeve', weight:'45%', detail:'Your default income base for clients in drawdown. Ladder plus munis, no credit below A−.', holdings:'SMA-UST 20% · SMA-MUNI 15% · WCBFX 10%'},
+  {name:'Defensive equity sleeve', kind:'Sleeve', weight:'25%', detail:'Low-vol dividend growers. Built after the QQQ conversation pattern kept repeating.', holdings:'NOBL 15% · USMV 10%'},
+  {name:'Defined outcome sleeve', kind:'Sleeve', weight:'10%', detail:'Buffered exposure for clients who want equity participation with a floor.', holdings:'Buffered ETF 10% · note allocation optional'},
+  {name:'Cash & near cash', kind:'Sleeve', weight:'8%', detail:'Two years of spending needs held in T-bills and money market.', holdings:'SGOV 5% · MMF 3%'}
+];
+
+
+const DRAFT0 = [
+  {id:'muni', name:'Intermediate Muni Ladder', account:'Joint taxable · 8842', weight:'32%', value:'$1.36M', c:'#8a4b2a'},
+  {id:'tsy', name:'Treasury Ladder, 1–5y', account:'IRA · 4417', weight:'22%', value:'$0.93M', c:'#a9714d'},
+  {id:'nobl', name:'Dividend Aristocrats ETF', account:'Joint taxable · 8842', weight:'18%', value:'$0.76M', c:'#b98b6d'},
+  {id:'wbsn', name:'Income Builder Note, 5y', account:'IRA · 4417', weight:'8%', value:'$0.34M', c:'#d9c3b3', flag:'Two open items: in-house issue and a risk-tolerance exception.'}
+];
+
+const STRAT_OBJ = {'Ladder first, then munis':'Income','Dividend growers for equity':'Growth','Two years of spending in cash':'Capital preservation','Core bond base, rebalanced yearly':'Income','Dividend growers alongside broad equity':'Growth','Buffered sleeve for the equity floor':'Defined outcome','Index growth as the engine':'Growth','Preferreds to carry the income':'Income'};
+
+const DESK = {
+  'Ladder first, then munis': {stats:[['Yield','3.7%'],['Fee','0.24%'],['Volatility','3.1%'],['Worst year','−2.4%']], what:'Treasuries bought at fixed maturities out to five years, with municipal bonds taking the taxable share. Cash flow is known in advance, so a drawdown client is never selling into a weak market to fund spending.', fit:'Works when spending needs are predictable and the client has taxable money to shelter. Poor fit where liquidity is uncertain or the account is already tax-free.'},
+  'Dividend growers for equity': {stats:[['Yield','2.1%'],['Fee','0.35%'],['Volatility','13.4%'],['Worst year','−21.8%']], what:'Companies with long records of raising dividends. Lower drawdowns than the broad market in most corrections, at the cost of lagging in strong growth years.', fit:'The usual answer to a client who objects to volatility rather than to equity. Not a substitute for growth exposure if total return is the goal.'},
+  'Two years of spending in cash': {stats:[['Yield','4.9%'],['Fee','0.09%'],['Volatility','0.3%'],['Worst year','0.0%']], what:'Two years of withdrawals held in bills and money market funds so the rest of the portfolio is never forced to sell.', fit:'Standard for drawdown. The cost is opportunity, not risk.'},
+  'Core bond base, rebalanced yearly': {stats:[['Yield','4.2%'],['Fee','0.52%'],['Volatility','5.8%'],['Worst year','−13.0%']], what:'Broad aggregate bond exposure rather than a ladder, rebalanced once a year.', fit:'Simpler to maintain than a ladder across many accounts. Duration risk is real, as 2022 showed.'},
+  'Dividend growers alongside broad equity': {stats:[['Yield','1.6%'],['Fee','0.28%'],['Volatility','15.1%'],['Worst year','−24.3%']], what:'Both sleeves held together, sized so neither dominates the equity allocation.', fit:'A middle path for balanced mandates. Adds a second line to monitor.'},
+  'Buffered sleeve for the equity floor': {stats:[['Yield','—'],['Fee','1.20%'],['Volatility','9.2%'],['Worst year','−9.6%']], what:'Structured exposure with a stated buffer against the first losses, capped on the upside.', fit:'For clients who want participation with a limit. Principal is still at risk beyond the buffer, and it locks up for the term.'},
+  'Index growth as the engine': {stats:[['Yield','0.6%'],['Fee','0.20%'],['Volatility','21.6%'],['Worst year','−32.6%']], what:'One broad growth index doing the work of the equity sleeve.', fit:'Only where the horizon is long and the client can sit through a third off.'},
+  'Preferreds to carry the income': {stats:[['Yield','5.9%'],['Fee','0.23%'],['Volatility','9.8%'],['Worst year','−15.2%']], what:'Preferred shares supplying income so the equity sleeve does not have to.', fit:'Credit and rate sensitive at once. Behaves like a bond until it behaves like a bank stock.'}
+};
+
+const ACCOUNTS = [
+  {name:'Joint taxable · 8842', group:'Taxable', value:'$2.31M', positions:[
+    {ticker:'VTI', name:'Total market index ETF', value:'$0.96M', weight:'23%', gain:'+$318k', action:'Trim to 12%', act:'trim'},
+    {ticker:'AGG', name:'Aggregate bond index ETF', value:'$0.71M', weight:'17%', gain:'+$12k', action:'Sell — replaced by ladder', act:'sell'},
+    {ticker:'NOBL', name:'Dividend Aristocrats ETF', value:'$0.44M', weight:'10%', gain:'+$61k', action:'Keep', act:'keep'},
+    {ticker:'CASH', name:'Sweep', value:'$0.20M', weight:'5%', gain:'—', action:'Keep', act:'keep'}]},
+  {name:'Rollover IRA · 4417', group:'Tax-deferred', value:'$1.51M', positions:[
+    {ticker:'WCBFX', name:'Core Bond Fund', value:'$0.62M', weight:'15%', gain:'−$18k', action:'Keep', act:'keep'},
+    {ticker:'VTI', name:'Total market index ETF', value:'$0.58M', weight:'14%', gain:'+$140k', action:'Sell — no tax cost here', act:'sell'},
+    {ticker:'CASH', name:'Sweep', value:'$0.31M', weight:'7%', gain:'—', action:'Fund the ladder', act:'trim'}]},
+  {name:'Roth IRA · 6631', group:'Tax-free', value:'$0.42M', positions:[
+    {ticker:'QQQ', name:'Nasdaq-100 ETF', value:'$0.42M', weight:'10%', gain:'+$186k', action:'Hold pending discussion', act:'flag'}]}
+];
+
+const KEEPS = [
+  {ticker:'NOBL', reason:'Already held in the taxable account and on the client’s own list.'},
+  {ticker:'WCBFX', reason:'Held in the IRA at a loss. Selling realises nothing useful.'},
+  {ticker:'CASH', reason:'Becomes the two years of spending rather than being reinvested.'}
+];
+
+const DEFAULT_GROUP = {muni:'Taxable', nobl:'Taxable', qqq:'Taxable', pfd:'Taxable', emp:'Taxable', tsy:'Tax-deferred', wcbf:'Tax-deferred', wbsn:'Tax-deferred', dia:'Tax-free'};
+
+const ATTR = {
+  wbsn:{wrapper:'Structured note', objective:'Defined outcome', source:'In-house'},
+  nobl:{wrapper:'ETF', objective:'Growth', source:'External'},
+  muni:{wrapper:'SMA', objective:'Income', source:'External'},
+  tsy:{wrapper:'SMA', objective:'Capital preservation', source:'External'},
+  wcbf:{wrapper:'Mutual fund', objective:'Income', source:'In-house'},
+  pfd:{wrapper:'ETF', objective:'Income', source:'External'},
+  dia:{wrapper:'Annuity', objective:'Income', source:'In-house'},
+  qqq:{wrapper:'ETF', objective:'Growth', source:'External'},
+  emp:{wrapper:'Individual security', objective:'Growth', source:'External'}
+};
+
+const FUND_FILTERS = ['Income','Growth','Capital preservation','Defined outcome','ETF','Mutual fund','SMA','Structured note','Annuity','In-house','External','Risk 1–3','Risk 4–6','Risk 7–10','Fee under 0.25%'];
+const STRAT_FILTERS = ['Conservative','Balanced','Growth','Income','Capital preservation','Defined outcome'];
+
+const RISK_CLASSES = [
+  {label:'Conservative', n:6, line:'How you have built conservative portfolios.', strategies:[
+    {name:'Ladder first, then munis', detail:'Treasuries out to five years as the base, munis for taxable money.', ids:['muni','tsy']},
+    {name:'Dividend growers for equity', detail:'Steady raisers instead of broad market exposure.', ids:['nobl']},
+    {name:'Two years of spending in cash', detail:'Held short so drawdown never forces a sale.', ids:['pfd']}
+  ]},
+  {label:'Balanced', n:11, line:'How you have built balanced portfolios.', strategies:[
+    {name:'Core bond base, rebalanced yearly', detail:'Aggregate exposure rather than a ladder.', ids:['wcbf']},
+    {name:'Dividend growers alongside broad equity', detail:'Both sleeves, sized so neither dominates.', ids:['nobl']},
+    {name:'Buffered sleeve for the equity floor', detail:'Where the client wanted participation with a limit on losses.', ids:['wbsn']}
+  ]},
+  {label:'Growth', n:3, line:'How you have built growth portfolios.', strategies:[
+    {name:'Index growth as the engine', detail:'One broad growth position doing the work.', ids:['qqq']},
+    {name:'Preferreds to carry the income', detail:'Yield from preferreds rather than from the equity sleeve.', ids:['pfd']}
+  ]}
+];
+
+class Component extends DCLogic {
+  state = {lenses:{}, tab:'strategies', filters:{}, query:'', favs:{nobl:true, muni:true}, draft:['muni|Taxable','tsy|Tax-deferred'], weights:{'muni|Taxable':32, 'tsy|Tax-deferred':22}, riskClass:'Conservative', currentGroup:'Taxable', screen:'build', pendingUse:null, picked:{'Ladder first, then munis':true}, researchQuery:'', stratFavs:{'Ladder first, then munis':true, 'Dividend growers for equity':true, 'Two years of spending in cash':true, 'Core bond base, rebalanced yearly':true}};
+
+  useIn(ids, group){
+    const existing = this.state.draft.filter(k => k.split('|')[1] === group);
+    if (existing.length) { this.setState({pendingUse: {ids, group}}); return; }
+    this.applyUse(ids, group, false);
+  }
+
+  applyUse(ids, group, replace){
+    this.setState(s => {
+      const kept = replace ? s.draft.filter(k => k.split('|')[1] !== group) : s.draft;
+      const keys = ids.map(id => id + '|' + group).filter(k => kept.indexOf(k) < 0);
+      const weights = {...s.weights};
+      if (replace) Object.keys(weights).forEach(k => { if (k.split('|')[1] === group) delete weights[k]; });
+      return {draft: kept.concat(keys), weights, pendingUse: null, screen:'build', currentGroup:group, tab:'strategies'};
+    });
+  }
+
+  assign(id, group){
+    const key = id + '|' + group;
+    this.setState(s => ({draft: s.draft.indexOf(key) >= 0 ? s.draft : [...s.draft, key]}));
+  }
+
+  toggleLens(id){ this.setState(s=>{ const l={...s.lenses}; if(l[id]) delete l[id]; else l[id]=true; return {lenses:l}; }); }
+  toneColor(t){ return t==='pos'?C.pos : t==='warn'?C.warn : C.neutral; }
+
+  signalRow(s){
+    const on = !!this.state.lenses[s.id];
+    return {...s, dot:this.toneColor(s.tone),
+      border: on ? '#e0c7b6' : C.line,
+      bg: on ? '#f6ede7' : '#fff',
+      toggle: () => this.toggleLens(s.id)};
+  }
+
+  renderVals(){
+    const st = this.state, lenses = Object.keys(st.lenses);
+    const q = st.query.trim().toLowerCase();
+
+    const F = st.filters, fOn = k => !!F[k];
+    const activeF = Object.keys(F);
+    const matchProduct = p => {
+      const a = ATTR[p.id] || {};
+      const rn = parseInt(p.risk, 10) || 0;
+      const feeN = parseFloat(p.fee);
+      return activeF.every(k =>
+        k === a.objective || k === a.wrapper || k === a.source ||
+        (k === 'Risk 1–3' && rn <= 3) || (k === 'Risk 4–6' && rn >= 4 && rn <= 6) || (k === 'Risk 7–10' && rn >= 7) ||
+        (k === 'Fee under 0.25%' && feeN > 0 && feeN < 0.25));
+    };
+    const STRATEGIES = RISK_CLASSES.reduce((acc, r) => acc.concat(r.strategies.map(x => ({...x, cls:r.label, obj:STRAT_OBJ[x.name] || 'Income'}))), []);
+    const rows = PRODUCTS.map(p => {
+      const marks = lenses.filter(id => p.marks[id]).map(id => {
+        const m = p.marks[id];
+        return {label:m.label, text:m.text, source:m.source, color:this.toneColor(m.tone), tone:m.tone};
+      });
+      const hit = marks.length > 0;
+      const pos = marks.some(m=>m.tone==='pos'), warn = marks.some(m=>m.tone==='warn');
+      const dot = pos && !warn ? C.pos : warn && !pos ? C.warn : hit ? C.accent : '#ddd8d1';
+      const inHere = st.draft.indexOf(p.id + '|' + st.currentGroup) >= 0;
+      const riskN = parseInt(p.risk, 10) || 0;
+      return {
+        ...p, marks, hasNote:hit, dot,
+        border: hit ? (warn && !pos ? '#ecdcd7' : '#e0c7b6') : C.line,
+        noteBg: warn && !pos ? '#fdf6f4' : '#faf4ef',
+        opacity: lenses.length && !hit ? 0.62 : 1,
+        riskColor: riskN >= 7 ? C.warn : riskN <= 3 ? C.mid : C.ink,
+        favColor: st.favs[p.id] ? C.accent : '#d3cfc8',
+        addLabel: 'Add',
+        addBg: inHere ? '#f6ede7' : '#fdfcfa',
+        addBorder: inHere ? '#e0c7b6' : '#d7d2ca',
+        addColor: inHere ? C.accent : C.ink,
+        rank: (pos?0:1) + (hit?0:2) + (warn&&!pos?1:0),
+        fav: () => this.setState(s=>{ const f={...s.favs}; if(f[p.id]) delete f[p.id]; else f[p.id]=true; return {favs:f}; }),
+        add: () => this.assign(p.id, st.currentGroup)
+      };
+    })
+    .filter(p => !q || (p.name+' '+p.ticker+' '+p.meta).toLowerCase().indexOf(q) >= 0)
+    .filter(p => st.tab !== 'funds' || ((ATTR[p.id]||{}).wrapper !== 'Individual security' && matchProduct(p)))
+    .sort((a,b)=> a.rank - b.rank);
+
+    const LINE_C = ['#8a4b2a','#a9714d','#b98b6d','#c9a68e','#d9c3b3'];
+    const draftRows = st.draft.map((key, i) => {
+      const id = key.split('|')[0], group = key.split('|')[1];
+      const p = PRODUCTS.find(x => x.id === id) || {name:id, marks:{}};
+      return {key, id, group, name:p.name, c:LINE_C[i % LINE_C.length],
+        remove: () => this.setState(s2 => ({draft: s2.draft.filter(k => k !== key)}))};
+    });
+
+    const openItems = [];
+    draftRows.forEach(d => {
+      const p = PRODUCTS.find(x => x.id === d.id);
+      if (!p) return;
+      Object.keys(p.marks).filter(k => k[0] === 'c').forEach(k => {
+        const sig = SIGNALS.find(x => x.id === k);
+        openItems.push({title: sig.kind + ' — ' + p.name + ' (' + d.group + ')', detail: p.marks[k].text});
+      });
+    });
+
+    const favRows = rows.filter(p => st.favs[p.id]);
+
+    const GROUPS = [
+      {name:'Taxable', short:'TAX', target:55, accounts:'Joint 8842 · Individual 2210'},
+      {name:'Tax-deferred', short:'DEF', target:35, accounts:'Rollover IRA 4417'},
+      {name:'Tax-free', short:'FREE', target:10, accounts:'Roth IRA 6631'}
+    ];
+    const W = st.weights;
+    const groupRows = GROUPS.map(g => {
+      const sum = st.draft.reduce((t,key) => key.split('|')[1] === g.name ? t + (parseFloat(W[key]) || 0) : t, 0);
+      const gap = Math.round((g.target - sum) * 10) / 10;
+      const done = gap === 0;
+      return {...g,
+        pct: sum + '%',
+        status: done ? 'Fully allocated' : sum === 0 ? 'Nothing allocated of its ' + g.target + '% target' : gap > 0 ? gap + '% of its ' + g.target + '% target still to allocate' : Math.abs(gap) + '% over its ' + g.target + '% target',
+        border: done ? '#dfe6e0' : '#ecdcd7',
+        bg: done ? '#f6f8f6' : '#fdf6f4',
+        pctColor: done ? C.pos : C.warn,
+        barColor: done ? C.pos : C.accent,
+        gapFill: 'repeating-linear-gradient(135deg,#f0e3de 0 2px,#fdf6f4 2px 5px)',
+        statusColor: done ? C.pos : C.warn,
+        ring: st.currentGroup === g.name ? '0 0 0 2px #e0c7b6' : 'none',
+        done,
+        select: () => this.setState({currentGroup: g.name})};
+    });
+    const RC = RISK_CLASSES.find(r => r.label === st.riskClass) || RISK_CLASSES[0];
+    const order = GROUPS.map(g => g.name);
+    const idx = order.indexOf(st.currentGroup);
+    const rotated = order.slice(idx + 1).concat(order.slice(0, idx + 1));
+    const nextName = rotated.find(n => { const r = groupRows.find(g => g.name === n); return r && !r.done; });
+    const nextRow = nextName ? groupRows.find(g => g.name === nextName) : null;
+    const nextGroup = nextRow ? {name: nextRow.name, left: Math.round((nextRow.target - parseFloat(nextRow.pct)) * 10) / 10} : null;
+    const nextTail = nextGroup ? (nextGroup.left > 0 ? nextGroup.left + '% to allocate' : Math.abs(nextGroup.left) + '% over target') : '';
+    const rq = st.researchQuery.trim().toLowerCase();
+    const researchSource = rq
+      ? STRATEGIES.filter(x => (x.name + ' ' + x.cls + ' ' + x.obj).toLowerCase().indexOf(rq) >= 0)
+      : STRATEGIES.filter(x => st.stratFavs[x.name]);
+    const allGroupsDone = groupRows.every(g => g.done);
+    const pickedNames = STRATEGIES.filter(x => st.picked[x.name]).map(x => x.name);
+    const one = pickedNames.length === 1 ? STRATEGIES.find(x => x.name === pickedNames[0]) : null;
+    const allPickedIds = STRATEGIES.filter(x => st.picked[x.name]).reduce((a, x) => a.concat(x.ids), []).filter((v, k, arr) => arr.indexOf(v) === k);
+    const cmpRows = ['Risk class','Objective','Yield','Fee','Volatility','Worst year','Holds'];
+    const cmpCells = [];
+    const hdrFont = "600 9.5px/1 'JetBrains Mono',ui-monospace,monospace";
+    cmpCells.push({text:'', font:hdrFont, color:C.mute, bg:'#faf8f5', align:'left'});
+    pickedNames.forEach(n => cmpCells.push({text:n, font:"500 12.5px/1.35 'Helvetica Neue',Helvetica,sans-serif", color:C.ink, bg:'#faf8f5', align:'left'}));
+    cmpRows.forEach(rw => {
+      cmpCells.push({text:rw, font:hdrFont, color:C.mute, bg:'#fff', align:'left'});
+      pickedNames.forEach(n => {
+        const st2 = STRATEGIES.find(x => x.name === n);
+        const d = DESK[n] || {stats:[]};
+        const stat = k => { const f = d.stats.find(x => x[0] === k); return f ? f[1] : '—'; };
+        const val = rw === 'Risk class' ? st2.cls : rw === 'Objective' ? st2.obj
+          : rw === 'Holds' ? st2.ids.map(id => (PRODUCTS.find(p => p.id === id) || {}).ticker).join(', ')
+          : stat(rw);
+        cmpCells.push({text:val, font:"400 12px/1.4 'JetBrains Mono',ui-monospace,monospace", color:C.mid, bg:'#fff', align:'left'});
+      });
+    });
+    const emptyGroups = GROUPS.filter(g => !st.draft.some(k => k.split('|')[1] === g.name)).map(g => g.name);
+    const totalW = st.draft.reduce((t,key) => t + (parseFloat(W[key]) || 0), 0);
+    const openGroups = groupRows.filter(g => g.pct !== g.target + '%').length;
+
+    const tabDefs2 = [['strategies','Strategies', STRATEGIES.length],['funds','Funds', PRODUCTS.filter(p => (ATTR[p.id]||{}).wrapper !== 'Individual security').length],['securities','Securities', 1],['blocks','Building blocks', BLOCKS.length],['favorites','Favorites', Object.keys(st.favs).length],['byrisk','By risk profile', RISK_CLASSES.length]];
+    const trayRows = draftRows.filter(d => d.group === st.currentGroup).map(d => {
+      const g = d.group;
+      const w = W[d.key];
+      const noWeight = !(parseFloat(w) > 0);
+      const prod = PRODUCTS.find(x => x.id === d.id) || {marks:{}};
+      const cKeys = Object.keys(prod.marks).filter(k => k[0] === 'c');
+      const cText = cKeys.length === 1
+        ? prod.marks[cKeys[0]].text
+        : cKeys.length + ' conflicts: ' + cKeys.map(k => (SIGNALS.find(x => x.id === k) || {}).kind).join(', ');
+      return {...d,
+        weightVal: w === undefined ? '' : String(w),
+        value: (parseFloat(w) || 0) === 0 ? '—' : '$' + ((parseFloat(w)/100) * 4.24).toFixed(2) + 'M',
+        bar: (parseFloat(w) || 0) + '%',
+        weight: (parseFloat(w) || 0) === 0 ? '—' : (parseFloat(w) || 0) + '%',
+        inputBorder: (w === undefined || w === '') ? '#e0b8ac' : '#d7d2ca',
+        setWeight: e => { const v = e.target.value; this.setState(s => ({weights: {...s.weights, [d.key]: v}})); },
+        groupColor: C.mute,
+        status: noWeight ? 'No weight entered' : cKeys.length ? (cKeys.length === 1 ? '1 open item' : cKeys.length + ' open items') : 'Within your preferences',
+        flagged: cKeys.length > 0,
+        statusColor: cKeys.length || noWeight ? C.warn : C.mute,
+        border: cKeys.length || noWeight ? '#ecdcd7' : '#e8e4de',
+        bg: cKeys.length || noWeight ? '#fdf6f4' : '#fff'};
+    });
+
+    return {
+      phases: [
+        {n:'P1', title:'Ownership groups and the draft tray', detail:'Pure rollup and layout work on data you already hold. No new tables.'},
+        {n:'P2', title:'Strategies by risk profile', detail:'Your saved strategy notes, listed under all three classes at once. One query, no statistics.'},
+        {n:'P3', title:'Chat actions', detail:'Only if an action layer over proposal state already exists. Read-only until then.'}
+      ],
+      groups: groupRows,
+      groupBtns: GROUPS.map(g => ({short:g.short, title:g.name})),
+      groupsTotal: totalW + '% of $4.24M allocated',
+      groupsWarning: openGroups === 0 ? '' : openGroups + ' of 3 incomplete',
+      classBriefs: RISK_CLASSES.map((r, i) => {
+        const ids = r.strategies.reduce((a, x) => a.concat(x.ids), []).filter((v, k, arr) => arr.indexOf(v) === k);
+        const missing = ids.filter(id => st.draft.indexOf(id + '|' + st.currentGroup) < 0);
+        return {
+          label: r.label,
+          count: r.n + ' proposals',
+          brief: r.strategies.map(x => x.name).join('. ') + '.',
+          tickers: ids.map(id => (PRODUCTS.find(p => p.id === id) || {}).ticker).join(', '),
+          rule: i === RISK_CLASSES.length - 1 ? 'transparent' : '#edeae5',
+          addLabel: 'Add to ' + st.currentGroup,
+          addBg: missing.length ? '#fff' : '#f6ede7',
+          addBorder: missing.length ? '#d7d2ca' : '#e0c7b6',
+          addColor: missing.length ? C.ink : C.accent,
+          add: () => ids.forEach(id => this.assign(id, st.currentGroup))
+        };
+      }),
+      tabs2: tabDefs2.map(([k,label,count]) => ({label, count, go:()=>this.setState({tab:k}),
+        weight: st.tab===k ? '600' : '400', color: st.tab===k ? C.ink : C.mute,
+        under: st.tab===k ? C.accent : 'transparent'})),
+      fillTo100: () => this.setState(s2 => {
+        const w = {...s2.weights};
+        GROUPS.forEach(g => {
+          const keys = s2.draft.filter(k => k.split('|')[1] === g.name);
+          if (!keys.length) return;
+          const sum = keys.reduce((t,k) => t + (parseFloat(w[k]) || 0), 0);
+          let running = 0;
+          keys.forEach((k, i) => {
+            const share = sum > 0 ? (parseFloat(w[k]) || 0) / sum : 1 / keys.length;
+            const v = i === keys.length - 1 ? Math.round((g.target - running) * 10) / 10 : Math.round(share * g.target * 10) / 10;
+            running += v;
+            w[k] = v;
+          });
+        });
+        return {weights: w};
+      }),
+      fillLabel: 'Make it 100%',
+      fillHint: emptyGroups.length ? 'Fills each group to its target. ' + emptyGroups.join(' and ') + ' has no holdings yet, so the draft stays short of 100% until you add one.' : 'Fills each group to its target, which totals 100%.',
+      screens: [['build','Build proposal'],['research','Strategy research'],['transition','Implementation']].map(([k,label]) => {
+        const locked = k === 'transition' && !allGroupsDone;
+        return {label,
+          go: () => { if (!locked) this.setState({screen:k}); },
+          weight: st.screen===k ? '600' : '400',
+          bg: st.screen===k ? '#f6ede7' : '#fdfcfa',
+          border: st.screen===k ? '#e0c7b6' : '#e2ded7',
+          color: locked ? '#b0aaa2' : st.screen===k ? C.accent : C.mid};
+      }),
+      lockLine: allGroupsDone ? '' : 'Implementation opens once every group reaches its target.',
+      showLock: !allGroupsDone,
+      onBuild: st.screen==='build' || (st.screen==='transition' && !allGroupsDone), onResearch: st.screen==='research', onTransition: st.screen==='transition' && allGroupsDone,
+      researchQuery: st.researchQuery,
+      setResearchQuery: e => { const v = e.target.value; this.setState({researchQuery: v}); },
+      loadedLine: 'Your ' + Object.keys(st.stratFavs).length + ' preferred strategies are loaded.',
+      listHeading: rq ? 'Search results' : 'Preferred',
+      noResearchResults: researchSource.length === 0,
+      researchList: researchSource.map(x => {
+        const on = !!st.picked[x.name];
+        const fav = !!st.stratFavs[x.name];
+        return {name:x.name, tagLine: x.cls + ' · ' + x.obj,
+          border: on ? '#e0c7b6' : C.line, bg: on ? '#f6ede7' : '#fff',
+          boxBorder: on ? '#8a4b2a' : '#d3cfc8', boxBg: on ? '#8a4b2a' : '#fff',
+          starColor: fav ? C.accent : '#d3cfc8',
+          starTitle: fav ? 'Remove from your preferred strategies' : 'Add to your preferred strategies',
+          star: () => this.setState(s2 => { const f = {...s2.stratFavs}; if (f[x.name]) delete f[x.name]; else f[x.name] = true; return {stratFavs:f}; }),
+          toggle: () => this.setState(s2 => { const p = {...s2.picked}; if (p[x.name]) delete p[x.name]; else p[x.name] = true; return {picked:p}; })};
+      }),
+      oneSelected: pickedNames.length === 1,
+      manySelected: pickedNames.length > 1,
+      noneSelected: pickedNames.length === 0,
+      hasPending: !!st.pendingUse,
+      pendingTitle: st.pendingUse ? st.pendingUse.group + ' already has holdings in the draft.' : '',
+      pendingDetail: st.pendingUse ? 'Replacing removes ' + st.draft.filter(k => k.split('|')[1] === st.pendingUse.group).map(k => (PRODUCTS.find(p => p.id === k.split('|')[0]) || {}).ticker).join(', ') + ' and the weights entered against them. Adding alongside keeps them and leaves the weights for you to rebalance.' : '',
+      pendingReplace: () => st.pendingUse && this.applyUse(st.pendingUse.ids, st.pendingUse.group, true),
+      pendingAdd: () => st.pendingUse && this.applyUse(st.pendingUse.ids, st.pendingUse.group, false),
+      pendingCancel: () => this.setState({pendingUse: null}),
+      deskUse: one ? GROUPS.map(g => ({label: g.name, go: () => this.useIn(one.ids, g.name)})) : [],
+      deskUseHint: one ? 'adds ' + one.ids.map(id => (PRODUCTS.find(p => p.id === id) || {}).ticker).join(', ') + ' and takes you back to the draft' : '',
+      cmpAllLabel: 'Put all ' + pickedNames.length + ' in',
+      cmpAllHint: 'adds ' + allPickedIds.map(id => (PRODUCTS.find(p => p.id === id) || {}).ticker).join(', '),
+      cmpAllUses: GROUPS.map(g => ({label: g.name, go: () => this.useIn(allPickedIds, g.name)})),
+      cmpUse: pickedNames.map(n => {
+        const stx = STRATEGIES.find(x => x.name === n);
+        return {name: n, uses: GROUPS.map(g => ({label: 'Add to ' + g.name, go: () => this.useIn(stx.ids, g.name)}))};
+      }),
+      deskName: one ? one.name : '',
+      deskTagLine: one ? one.cls + ' · ' + one.obj : '',
+      deskWhat: one ? (DESK[one.name] || {}).what : '',
+      deskFit: one ? (DESK[one.name] || {}).fit : '',
+      deskStats: one ? ((DESK[one.name] || {}).stats || []).map(([label,value]) => ({label, value})) : [],
+      deskHoldings: one ? one.ids.map(id => { const p = PRODUCTS.find(x => x.id === id) || {}; return {ticker:p.ticker, name:p.name}; }) : [],
+      cmpCols: '1.6fr ' + pickedNames.map(() => '1fr').join(' '),
+      cmpCells: cmpCells,
+      accounts: ACCOUNTS.map(a => ({...a, positions: a.positions.map(p => ({...p,
+        gainColor: p.gain.indexOf('−') === 0 ? C.warn : C.mid,
+        actionColor: p.act === 'keep' ? C.pos : p.act === 'sell' ? C.warn : p.act === 'flag' ? C.warn : C.accent}))})),
+      overlapStats: [
+        {label:'Already aligned with the proposal', value:'34%', bar:'34%', color:C.pos},
+        {label:'To be sold or trimmed', value:'56%', bar:'56%', color:C.accent},
+        {label:'Held away, not modelled', value:'11%', bar:'11%', color:C.warn},
+        {label:'Turnover this creates', value:'62%', bar:'62%', color:C.mid}
+      ],
+      keeps: KEEPS,
+      trayTitle: st.currentGroup,
+      trayStep: 'group ' + (GROUPS.findIndex(g => g.name === st.currentGroup) + 1) + ' of 3',
+      emptyLine: 'Nothing in ' + st.currentGroup + ' yet — add from the catalog.',
+      nextLabel: nextGroup ? 'Next: ' + nextGroup.name + ' · ' + nextTail : 'Continue to implementation',
+      nextBg: nextGroup ? '#8a4b2a' : '#1c1a18',
+      nextGo: () => nextGroup ? this.setState({currentGroup: nextGroup.name}) : this.setState({screen:'transition'}),
+      unassignedLine: totalW === 100 ? 'Fully allocated' : totalW < 100 ? (Math.round((100-totalW)*10)/10) + '% unallocated' : (Math.round((totalW-100)*10)/10) + '% over',
+      unassignedColor: totalW === 100 ? C.pos : C.warn,
+      unassignedBg: totalW === 100 ? '#f6f8f6' : '#fdf6f4',
+      unassignedBorder: totalW === 100 ? '#dfe6e0' : '#ecdcd7',
+      chat: [
+        {text:'What did we agree on munis?', align:'flex-end', bg:'#f6ede7', border:'#e0c7b6', hasSource:false},
+        {text:'On 4 June the client agreed in principle to shift taxable bond exposure into munis in the joint account. Nothing was executed.', align:'flex-start', bg:'#fff', border:'#e2ded7', hasSource:true, source:'Meeting summary · 4 Jun 2026'},
+        {text:'Why is the Roth empty in this draft?', align:'flex-end', bg:'#f6ede7', border:'#e0c7b6', hasSource:false},
+        {text:'The tax-free group has a 10% target and no lines assigned. Both holdings in the draft sit in Taxable and Tax-deferred; neither points at Roth 6631.', align:'flex-start', bg:'#fff', border:'#e2ded7', hasSource:true, source:'Draft v3 · account assignments'}
+      ],
+      chatChips: [{label:'Open items on this draft'},{label:'Held-away positions'},{label:'Last three contacts'}],
+      pitch: SIGNALS.filter(s=>s.group==='pitch').map(s=>this.signalRow(s)),
+      soft: SIGNALS.filter(s=>s.group==='soft').map(s=>this.signalRow(s)),
+      conflicts: SIGNALS.filter(s=>s.group==='conflict').map(s=>this.signalRow(s)),
+      lensLabel: lenses.length ? lenses.length + ' lenses on' : 'no lenses',
+      activeLenses: lenses.map(id => { const s = SIGNALS.find(x=>x.id===id); return {title:s.title, toggle:()=>this.toggleLens(id)}; }),
+      noLenses: lenses.length === 0,
+      clearLenses: () => this.setState({lenses:{}}),
+      clearFilters: () => this.setState({lenses:{}, query:'', filters:{}}),
+      noStrategies: STRATEGIES.filter(x => activeF.every(k => k === x.cls || k === x.obj)).length === 0,
+      clearBg: (lenses.length || q) ? '#fdfcfa' : '#f7f5f2',
+      clearBorder: (lenses.length || q) ? '#d7d2ca' : '#e8e4de',
+      clearColor: (lenses.length || q) ? C.ink : '#b0aaa2',
+      query: st.query,
+      setQuery: e => this.setState({query:e.target.value}),
+      onStrategies: st.tab==='strategies', onFunds: st.tab==='funds', onSecurities: st.tab==='securities',
+      onBlocks: st.tab==='blocks', onFavorites: st.tab==='favorites', onByRisk: st.tab==='byrisk',
+      filterLabel: st.tab==='strategies' ? 'Filter strategies' : 'Filter products',
+      filterChips: (st.tab==='strategies' ? STRAT_FILTERS : FUND_FILTERS).map(k => ({label:k,
+        bg: fOn(k) ? '#f6ede7' : '#fff', border: fOn(k) ? '#e0c7b6' : '#e2ded7', color: fOn(k) ? C.accent : C.mid,
+        toggle: () => this.setState(s2 => { const f = {...s2.filters}; if (f[k]) delete f[k]; else f[k] = true; return {filters:f}; })})),
+      strategyCards: STRATEGIES.filter(x => activeF.every(k => k === x.cls || k === x.obj)).map(x => ({
+        name:x.name, detail:x.detail,
+        tags:[{label:x.cls}, {label:x.obj}],
+        tickers: x.ids.map(id => (PRODUCTS.find(p=>p.id===id)||{}).ticker).join(', '),
+        addLabel: 'Add to ' + st.currentGroup,
+        add: () => x.ids.forEach(id => this.assign(id, st.currentGroup))})),
+      securities: rows.filter(p => (ATTR[p.id]||{}).wrapper === 'Individual security'),
+      secLine: q ? 'Results for “' + st.query + '”.' : 'Search by ticker or CUSIP, or add a security the catalog does not carry.',
+      products: rows,
+      resultCount: activeF.length === 0 ? 'no filters' : activeF.length === 1 ? '1 filter applied' : activeF.length + ' filters applied',
+      favorites: favRows, noFavorites: favRows.length===0,
+      blocks: BLOCKS.map(b=>({...b, add:()=>this.setState({tab:'funds'})})),
+      draft: trayRows, emptyDraft: trayRows.length===0,
+      openItems, openCount: openItems.length, noOpen: openItems.length===0, hasOpen: openItems.length>0, openLine: openItems.length===1 ? '1 open item to document' : openItems.length + ' open items to document'
+    };
+  }
+}
+
+</script>
+</body>
+</html>
